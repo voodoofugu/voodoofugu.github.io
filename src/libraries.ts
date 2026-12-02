@@ -2,6 +2,7 @@ import demoWorkbenchLogo from "./assets/demo-workbench.svg";
 import keytaskLogo from "./assets/keytask.svg";
 import morphingScrollLogo from "./assets/morphing-scroll.svg";
 import nexusStateLogo from "./assets/nexus-state.svg";
+import nexusDomLogo from "./assets/nexus-dom.svg";
 import styledAtomLogo from "./assets/styled-atom.svg";
 
 export type Library = {
@@ -56,6 +57,25 @@ export const libraries: readonly Library[] = [
     docs: "https://voodoofugu.github.io/nexus-state/",
     npm: "https://www.npmjs.com/package/nexus-state",
     github: "https://github.com/voodoofugu/nexus-state",
+  },
+  {
+    slug: "nexus-dom",
+    name: "nexus-dom",
+    category: "DOM renderer",
+    description:
+      "JSX rendering and shared application state with targeted DOM updates.",
+    details:
+      "A DOM renderer built on nexus-state. Components declare store dependencies, while live bindings update text and properties in place. Keyed lists keep row identity, and the same components support server rendering and hydration.",
+    features: [
+      "Shared stores, actions and tracked components",
+      "Live bindings and keyed DOM updates",
+      "Server rendering and hydration",
+    ],
+    accent: "#c7355c",
+    logo: nexusDomLogo,
+    docs: "https://voodoofugu.github.io/nexus-dom/",
+    npm: "https://www.npmjs.com/package/nexus-dom",
+    github: "https://github.com/voodoofugu/nexus-dom",
   },
   {
     slug: "styled-atom",

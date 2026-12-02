@@ -17,6 +17,8 @@ full documentation or maintaining a library list in the npm profile README.
   documentation sites; native CSS sticky keeps the side navigation fixed and
   lets its content column stop it before the footer.
 - Package metadata stays in `src/libraries.ts`; detail views share one template.
+- `nexus-dom` follows `nexus-state` in the catalog; each library detail heading
+  uses its own accent color.
 - The catalog has no search or nested navigation while the list remains small.
 - Existing documentation sites link back here from their footers.
 - The three documentation shells remain local to their repositories until a

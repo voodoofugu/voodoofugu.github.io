@@ -125,8 +125,8 @@ function Overview() {
       <section className="hero">
         <h1>Libraries for interaction-heavy interfaces.</h1>
         <p className="hero-copy">
-          Small, focused tools for scrolling, state, CSS lifecycle and UI
-          development. Each library solves one infrastructure problem and can
+          Small, focused tools for scrolling, state, DOM rendering, CSS lifecycle
+          and UI development. Each library solves one infrastructure problem and can
           be adopted independently.
         </p>
       </section>
@@ -168,7 +168,7 @@ function Overview() {
           </div>
           <div>
             <strong>Application state</strong>
-            <span>nexus-state keeps state updates explicit and traceable.</span>
+            <span>nexus-state tracks updates; nexus-dom renders from shared stores.</span>
           </div>
           <div>
             <strong>UI surfaces</strong>
