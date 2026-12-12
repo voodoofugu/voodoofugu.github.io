@@ -128,7 +128,7 @@ a { color: inherit; }
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   cursor: pointer;
   font-family: var(--mono);
   font-size: 10px;
@@ -184,7 +184,7 @@ a { color: inherit; }
   align-items: center;
   min-height: 38px;
   border-radius: 0 6px 6px 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 12px;
   text-decoration: none;
@@ -422,9 +422,12 @@ h1, h2, h3 { margin-top: 0; letter-spacing: -0.035em; }
   z-index: 3;
   width: 100%;
   margin-top: auto;
-  border-top: 1px solid color-mix(in srgb, white 12%, transparent);
-  background: #222d38;
-  color: #98a7b6;
+  border-top: 1px solid var(--line);
+  background: light-dark(
+    color-mix(in srgb, var(--bg) 92%, black),
+    color-mix(in srgb, var(--bg) 88%, white)
+  );
+  color: var(--ink-faint);
   font-family: var(--mono);
   font-size: 11px;
 }
@@ -441,14 +444,14 @@ h1, h2, h3 { margin-top: 0; letter-spacing: -0.035em; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 14px; }
 .site-footer a {
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-  color: #d3dce5;
+  color: var(--ink-soft);
   text-decoration: none;
   transition: background-size 180ms ease, color 160ms ease;
 }
 .site-footer a:hover,
 .site-footer a:focus-visible {
   background-size: 100% 1px;
-  color: color-mix(in srgb, var(--accent) 60%, white);
+  color: var(--accent);
 }
 
 .chrome-scroll .ms-bar { border-radius: 999px; }
