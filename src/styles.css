@@ -544,6 +544,7 @@ h1, h2, h3 { margin-top: 0; letter-spacing: -0.035em; }
 .policy h1 { font-size: clamp(30px,5vw,46px); line-height: 1.12; }
 .policy p, .devtools p:not(.library-lead,.eyebrow), .devtools dd { margin: 8px 0; color: var(--ink-soft); }
 .policy a, .devtools details a { color: var(--accent); }
+.devtools p.library-details { margin: 0 0 24px; }
 .devtools details { margin-top: 18px; }
 .devtools summary { color: var(--project-accent); font-weight: 600; cursor: pointer; }
 .devtools pre { white-space: pre-wrap; background: var(--card); padding: 16px; border-radius: 10px; font-size: 14px; }

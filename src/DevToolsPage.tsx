@@ -11,6 +11,7 @@ export const devTools = {
   accent: "light-dark(#195fdb, #8cbaff)",
   url: "/nexus-devtools/",
   github: "https://github.com/voodoofugu/nexus-devtools",
+  store: "https://chromewebstore.google.com/detail/cdnepcpphnkanaepncalckdpjgibnodh",
 };
 export const isExtension = location.pathname.startsWith(devTools.url);
 const policy = document.getElementById("policy");
@@ -65,26 +66,24 @@ export function DevToolsPage() {
         </div>
       </div>
       <p className="library-lead">{devTools.description}</p>
-      <nav className="library-actions">
-        <a href={archive} download>
-          Download ZIP · {release.version}
+      <p className="library-details">
+        Nexus DevTools connects application state to rendering in a dedicated
+        Chrome DevTools panel. It works with development builds of Nexus DOM
+        and nexus-state, without extra instrumentation. Diagnostics run locally;
+        no store values or telemetry are collected.
+      </p>
+      <nav className="library-actions" aria-label="Nexus DevTools links">
+        <a href={devTools.store} target="_blank" rel="noreferrer">
+          Install from Chrome Web Store
         </a>
         <a href={devTools.github} target="_blank" rel="noreferrer">
           GitHub
         </a>
         <a href="privacy.html">Privacy policy</a>
       </nav>
-      <details>
-        <summary>Install from ZIP</summary>
-        <p>
-          Unzip the download. Open <code>chrome://extensions</code>, turn on
-          Developer mode, select <strong>Load unpacked</strong> and choose the
-          folder containing <code>manifest.json</code>. Pin the extension and
-          click its icon here. Blue means the demo is ready to inspect.
-        </p>
-        <a href={archive + ".sha256"}>SHA-256</a> ·{" "}
-        <a href="NOTICE.txt">License notices</a>
-      </details>
+      <p className="demo-note">
+        The first Chrome Web Store release is under review.
+      </p>
       <section>
         <h2>Trace a counter update</h2>
         <p>
@@ -125,6 +124,21 @@ export function DevToolsPage() {
       </section>
       <details>
         <summary>Test a local app with an AI agent</summary>
+        <h2>Install from ZIP</h2>
+        <nav className="library-actions" aria-label="Local extension download">
+          <a href={archive} download>
+            Download ZIP · {release.version}
+          </a>
+        </nav>
+        <p>
+          To load the extension manually, unzip the archive, open
+          <code> chrome://extensions</code>, turn on Developer mode, select
+          <strong> Load unpacked</strong> and choose the folder containing
+          <code> manifest.json</code>.
+        </p>
+        <a href={archive + ".sha256"}>SHA-256</a> ·{" "}
+        <a href="NOTICE.txt">License notices</a>
+        <h2>Run a local inspection</h2>
         <p>
           In a temporary Node.js project, unpack the ZIP into{" "}
           <code>extension/</code> and save{" "}
