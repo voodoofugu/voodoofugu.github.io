@@ -74,7 +74,7 @@ export function DevToolsPage() {
       </p>
       <nav className="library-actions" aria-label="Nexus DevTools links">
         <a href={devTools.store} target="_blank" rel="noreferrer">
-          Install from Chrome Web Store
+          Chrome Web Store
         </a>
         <a href={devTools.github} target="_blank" rel="noreferrer">
           GitHub
