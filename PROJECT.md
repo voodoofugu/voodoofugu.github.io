@@ -17,6 +17,7 @@ full documentation or maintaining a library list in the npm profile README.
   documentation sites; native CSS sticky keeps the side navigation fixed and
   lets its content column stop it before the footer.
 - Package metadata stays in `src/libraries.ts`; detail views share one template.
+- All catalog pages use the same site favicon (`/favicon.svg`). Project logos remain in page content.
 - Public-facing catalog and project pages do not display release version numbers.
   Keep versioned download paths, dependency pins, cache keys and release
   metadata internally where required; sync those from the source release.
