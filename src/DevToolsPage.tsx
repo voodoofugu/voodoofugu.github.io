@@ -60,7 +60,7 @@ export function DevToolsPage() {
         />
         <div>
           <p className="eyebrow">
-            {devTools.category} · v{release.version}
+            {devTools.category}
           </p>
           <h1>{devTools.name}</h1>
         </div>
@@ -127,7 +127,7 @@ export function DevToolsPage() {
         <h2>Install from ZIP</h2>
         <nav className="library-actions" aria-label="Local extension download">
           <a href={archive} download>
-            Download ZIP · {release.version}
+            Download ZIP
           </a>
         </nav>
         <p>

@@ -41,6 +41,6 @@ await writeFile(
   path,
   html.replace(
     /<article id="policy">[\s\S]*?<\/article>/,
-    '<article id="policy">' + policy + "</article>",
+    '<article id="policy">' + policy.replace("Version " + version + " · ", "") + "</article>",
   ),
 );
