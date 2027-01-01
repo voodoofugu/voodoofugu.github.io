@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="How Nexus DevTools handles diagnostic data in Chrome."
+    />
+    <meta name="theme-color" content="#101722" />
+    <meta property="og:title" content="Nexus DevTools privacy policy · voodoofugu" />
+    <meta
+      property="og:description"
+      content="How Nexus DevTools handles diagnostic data in Chrome."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://voodoofugu.github.io/nexus-devtools/privacy.html" />
+    <link rel="icon" href="/nexus-devtools/nexus.svg" type="image/svg+xml" />
+    <title>Nexus DevTools privacy policy · voodoofugu</title>
+  </head>
+  <body>
+    <div id="root"><article id="policy">
+<h1>Nexus DevTools privacy policy</h1>
+<p>Version 1.0.0 · Georg Schilin</p>
+<p>Nexus DevTools processes diagnostic information locally in Chrome so you can inspect a Nexus application. It has no analytics, accounts, advertising or remote storage. The extension sends no data to the developer or third parties and does not sell or share data.</p>
+<h2>Detection</h2>
+<p>When you click the toolbar icon or open DevTools, the extension checks the current page for Nexus runtime markers. While DevTools is open it checks again after navigation. It uses the tab ID to update the indicator. These checks do not start a recording.</p>
+<h2>Recording</h2>
+<p>Connect &amp; reload reloads the inspected tab and requests diagnostics in its top-level document. Save edits first. The site's usual network requests may run again. Connect only on trusted development pages. The page can see the in-page helper and highlights.</p>
+<p>The panel processes component names, DOM labels such as tags, mount IDs and class names, store and field names, types, subscription counts, action labels, update relationships, operation counts and timings. These names can contain information supplied by the site. Keep personal or confidential data out of diagnostic labels.</p>
+<p>Pick Element uses pointer and keyboard events to identify a node or cancel selection. Highlight uses element positions. Check writes compares text and inline styles inside the inspected page and reports the comparison result. The panel does not request store values, prop objects, passwords or form contents.</p>
+<h2>Retention and control</h2>
+<p>Diagnostics stay in memory. Pause freezes the view while recording continues. Stop or leave the Nexus panel to stop capture. Clear removes the displayed event history. A pinned item can survive Clear. Reconnecting starts a new session. Close DevTools to discard the panel's session and reload the page normally to remove the page helper. The extension does not write diagnostics to disk or Chrome sync storage.</p>
+<p>Use the support contact on the Nexus DevTools store listing for privacy questions.</p>
+</article></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

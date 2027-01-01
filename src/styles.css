@@ -521,3 +521,49 @@ h1, h2, h3 { margin-top: 0; letter-spacing: -0.035em; }
     transition-duration: 0.01ms !important;
   }
 }
+
+.side-nav strong {
+  margin: 15px 12px 5px;
+  color: var(--ink-soft);
+  font: 600 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+@media (max-width: 820px) {
+  .side-nav strong { margin: auto 10px; }
+}
+.devtools, .policy { line-height: 1.65; overflow-wrap: anywhere; }
+.devtools .library-hero { margin-bottom: 24px; }
+.devtools .library-actions a:first-child, #counter button {
+  background: #195fdb;
+  border-color: #195fdb;
+  color: white;
+}
+.devtools section, .policy article { margin-top: 32px; }
+.devtools h2, .policy h2 { margin: 1.5em 0 .4em; font-size: 22px; }
+.policy h1 { font-size: clamp(30px,5vw,46px); line-height: 1.12; }
+.policy p, .devtools p:not(.library-lead,.eyebrow), .devtools dd { margin: 8px 0; color: var(--ink-soft); }
+.policy a, .devtools details a { color: var(--accent); }
+.devtools details { margin-top: 18px; }
+.devtools summary { color: var(--project-accent); font-weight: 600; cursor: pointer; }
+.devtools pre { white-space: pre-wrap; background: var(--card); padding: 16px; border-radius: 10px; font-size: 14px; }
+.devtools dl > div { display: flex; flex-wrap: wrap; align-items: baseline; border-top: 1px solid var(--line); padding: 6px 0; }
+.devtools dt { min-width: 145px; font-weight: 600; }
+.devtools dd { flex: 1 1 260px; }
+#counter {
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: clamp(12px, 3vw, 24px);
+  align-items: center;
+  border-radius: 14px;
+  margin-top: 18px;
+  min-height: 90px;
+}
+#counter output { margin-right: auto; font: 600 36px var(--mono); }
+#counter button { cursor: pointer; border: 0; border-radius: 9px; font: 600 15px system-ui; padding: 12px 17px; }
+#counter button + button { color: var(--project-accent); background: var(--accent-soft); }
+#counter button:hover, .devtools .library-actions a:first-child:hover { filter: brightness(1.13); }
+.demo-note { font-size: 14px; }

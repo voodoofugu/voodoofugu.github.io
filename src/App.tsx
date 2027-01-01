@@ -1,6 +1,7 @@
 import React from "react";
 import type { MorphScrollHandle, MorphScrollProps } from "morphing-scroll";
 
+import { DevToolsPage, devTools, isExtension } from "./DevToolsPage";
 import ChromeScroll from "./ChromeScroll";
 import { libraries, libraryBySlug, type Library } from "./libraries";
 
@@ -52,7 +53,10 @@ function ThemeControl({
   const selectAt = (clientX: number) => {
     const bounds = element.current?.getBoundingClientRect();
     if (!bounds?.width) return;
-    const offset = Math.max(0, Math.min(bounds.width - 1, clientX - bounds.left));
+    const offset = Math.max(
+      0,
+      Math.min(bounds.width - 1, clientX - bounds.left),
+    );
     const index = Math.min(
       themes.length - 1,
       Math.floor(offset / (bounds.width / themes.length)),
@@ -98,7 +102,7 @@ function ThemeControl({
   );
 }
 
-function Logo({ library }: { library: Library }) {
+function Logo({ library }: { library: Pick<Library, "logo"> }) {
   return (
     <span
       aria-hidden="true"
@@ -111,7 +115,10 @@ function Logo({ library }: { library: Library }) {
   );
 }
 
-function ExternalLink({ href, children }: React.PropsWithChildren<{ href: string }>) {
+function ExternalLink({
+  href,
+  children,
+}: React.PropsWithChildren<{ href: string }>) {
   return (
     <a href={href} rel="noreferrer" target="_blank">
       {children}
@@ -119,42 +126,52 @@ function ExternalLink({ href, children }: React.PropsWithChildren<{ href: string
   );
 }
 
+const groups = [
+  { name: "Libraries", projects: libraries, action: "Explore library" },
+  { name: "Extensions", projects: [devTools], action: "Try extension" },
+];
+function projectUrl(project: Library | typeof devTools) {
+  return "url" in project ? project.url : "/#/" + project.slug;
+}
+
 function Overview() {
   return (
     <>
       <section className="hero">
-        <h1>Libraries for interaction-heavy interfaces.</h1>
+        <h1>Libraries and extensions for interactive interfaces.</h1>
         <p className="hero-copy">
-          Small, focused tools for scrolling, state, DOM rendering, CSS lifecycle
-          and UI development. Each library solves one infrastructure problem and can
-          be adopted independently.
+          Build interfaces with independent libraries for scrolling, state and
+          DOM rendering. Inspect them in Chrome with Nexus DevTools.
         </p>
       </section>
 
-      <section aria-labelledby="catalog-title" className="catalog-section">
-        <div className="section-heading">
-          <p className="eyebrow">open source</p>
-          <h2 id="catalog-title">Library catalog</h2>
-        </div>
-        <div className="library-grid">
-          {libraries.map((library) => (
-            <a
-              className="library-card"
-              href={`#/${library.slug}`}
-              key={library.slug}
-              style={{ "--project-accent": library.accent } as React.CSSProperties}
-            >
-              <div className="card-topline">
-                <Logo library={library} />
-                <span>{library.category}</span>
-              </div>
-              <h3>{library.name}</h3>
-              <p>{library.description}</p>
-              <span className="card-action">Explore library</span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {groups.map(({ name, projects, action }) => (
+        <section key={name} aria-label={name} className="catalog-section">
+          <div className="section-heading">
+            <h2>{name}</h2>
+          </div>
+          <div className="library-grid">
+            {projects.map((library) => (
+              <a
+                className="library-card"
+                href={projectUrl(library)}
+                key={library.slug}
+                style={
+                  { "--project-accent": library.accent } as React.CSSProperties
+                }
+              >
+                <div className="card-topline">
+                  <Logo library={library} />
+                  <span>{library.category}</span>
+                </div>
+                <h3>{library.name}</h3>
+                <p>{library.description}</p>
+                <span className="card-action">{action}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <section aria-labelledby="system-title" className="system-section">
         <div className="section-heading">
@@ -168,11 +185,15 @@ function Overview() {
           </div>
           <div>
             <strong>Application state</strong>
-            <span>nexus-state tracks updates; nexus-dom renders from shared stores.</span>
+            <span>
+              nexus-state tracks updates; nexus-dom renders from shared stores.
+            </span>
           </div>
           <div>
             <strong>UI surfaces</strong>
-            <span>styled-atom and demo-workbench own dynamic presentation.</span>
+            <span>
+              styled-atom and demo-workbench own dynamic presentation.
+            </span>
           </div>
         </div>
       </section>
@@ -204,7 +225,9 @@ function LibraryPage({ library }: { library: Library }) {
       </ul>
 
       <nav aria-label={`${library.name} links`} className="library-actions">
-        {library.docs && <ExternalLink href={library.docs}>Documentation</ExternalLink>}
+        {library.docs && (
+          <ExternalLink href={library.docs}>Documentation</ExternalLink>
+        )}
         <ExternalLink href={library.npm}>npm</ExternalLink>
         <ExternalLink href={library.github}>GitHub</ExternalLink>
       </nav>
@@ -212,10 +235,28 @@ function LibraryPage({ library }: { library: Library }) {
   );
 }
 
+function revealActiveProject(link: HTMLAnchorElement | null) {
+  const nav = link?.closest(".side-nav");
+  if (!link || !nav) return;
+  const observer = new ResizeObserver(() => {
+    if (nav.scrollWidth <= nav.clientWidth) return;
+    const rect = link.getBoundingClientRect();
+    const bounds = nav.getBoundingClientRect();
+    if (rect.left < bounds.left || rect.right > bounds.right) {
+      nav.scrollLeft += rect.left - bounds.left - 16;
+    }
+  });
+  observer.observe(nav);
+  observer.observe(link);
+  return () => observer.disconnect();
+}
+
 function App() {
   const route = useRoute();
   const [theme, setTheme] = useTheme();
-  const selected = route === "overview" ? undefined : libraryBySlug.get(route);
+  const selected =
+    isExtension || route === "overview" ? undefined : libraryBySlug.get(route);
+  const selectedSlug = isExtension ? devTools.slug : selected?.slug;
   const page = React.useRef<MorphScrollHandle>(null);
   const shell = React.useRef<HTMLDivElement>(null);
   const updateScrollState = React.useCallback<
@@ -226,19 +267,22 @@ function App() {
 
   React.useEffect(() => {
     page.current?.scrollTo(0, { duration: 0 });
+    if (isExtension) return;
     document.title = selected
       ? `${selected.name} · voodoofugu libraries`
-      : "voodoofugu · libraries";
+      : "voodoofugu · libraries and extensions";
   }, [selected]);
 
   return (
     <div className="app-shell" ref={shell}>
       <header className="top-bar">
         <div className="top-bar-inner">
-          <a className="brand" href="#/">
-            <span aria-hidden="true" className="brand-mark">&lt;/&gt;</span>
+          <a className="brand" href="/#/">
+            <span aria-hidden="true" className="brand-mark">
+              &lt;/&gt;
+            </span>
             <span className="brand-name">voodoofugu</span>
-            <small>libraries</small>
+            <small>catalog</small>
           </a>
           <ThemeControl setTheme={setTheme} theme={theme} />
         </div>
@@ -252,35 +296,59 @@ function App() {
         >
           <div className="scroll-content">
             <div className="page-layout">
-              <aside
-                aria-label="Library navigation"
-                className="side-nav"
-              >
+              <aside aria-label="Catalog navigation" className="side-nav">
                 <nav>
                   <a
-                    aria-current={!selected ? "page" : undefined}
-                    className={!selected ? "active" : undefined}
-                    href="#/"
+                    aria-current={
+                      !isExtension && !selected ? "page" : undefined
+                    }
+                    className={!isExtension && !selected ? "active" : undefined}
+                    ref={!isExtension && !selected ? revealActiveProject : undefined}
+                    href="/#/"
                   >
                     <span>Overview</span>
                   </a>
-                  {libraries.map((library) => (
-                    <a
-                      aria-current={selected?.slug === library.slug ? "page" : undefined}
-                      className={selected?.slug === library.slug ? "active" : undefined}
-                      href={`#/${library.slug}`}
-                      key={library.slug}
-                      style={{ "--project-accent": library.accent } as React.CSSProperties}
-                    >
-                      <Logo library={library} />
-                      <span>{library.name}</span>
-                    </a>
+                  {groups.map(({ name, projects }) => (
+                    <React.Fragment key={name}>
+                      <strong>{name}</strong>
+                      {projects.map((library) => (
+                        <a
+                          aria-current={
+                            selectedSlug === library.slug
+                              ? "page"
+                              : undefined
+                          }
+                          className={
+                            selectedSlug === library.slug
+                              ? "active"
+                              : undefined
+                          }
+                          ref={selectedSlug === library.slug ? revealActiveProject : undefined}
+                          href={projectUrl(library)}
+                          key={library.slug}
+                          style={
+                            {
+                              "--project-accent": library.accent,
+                            } as React.CSSProperties
+                          }
+                        >
+                          <Logo library={library} />
+                          <span>{library.name}</span>
+                        </a>
+                      ))}
+                    </React.Fragment>
                   ))}
                 </nav>
               </aside>
 
               <div className="page-content">
-                {selected ? <LibraryPage library={selected} /> : <Overview />}
+                {isExtension ? (
+                  <DevToolsPage />
+                ) : selected ? (
+                  <LibraryPage library={selected} />
+                ) : (
+                  <Overview />
+                )}
               </div>
             </div>
 
@@ -288,9 +356,15 @@ function App() {
               <div className="site-footer-inner">
                 <span>© {new Date().getFullYear()} Georg Schilin</span>
                 <nav aria-label="External links">
-                  <ExternalLink href="https://github.com/voodoofugu">github</ExternalLink>
-                  <ExternalLink href="https://www.npmjs.com/~voodoofugu">npm</ExternalLink>
-                  <ExternalLink href="https://resume.voodoofugu.com/?lang=ru">author</ExternalLink>
+                  <ExternalLink href="https://github.com/voodoofugu">
+                    github
+                  </ExternalLink>
+                  <ExternalLink href="https://www.npmjs.com/~voodoofugu">
+                    npm
+                  </ExternalLink>
+                  <ExternalLink href="https://resume.voodoofugu.com/?lang=ru">
+                    author
+                  </ExternalLink>
                 </nav>
               </div>
             </footer>

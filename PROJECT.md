@@ -3,14 +3,14 @@
 ## Purpose
 
 This repository is the source for `https://voodoofugu.github.io/`, a compact
-catalog of Georg Schilin's public libraries. It provides one route to
+catalog of Georg Schilin's public libraries and browser extensions. It provides one route to
 the package, repository and documentation for each project without duplicating
 full documentation or maintaining a library list in the npm profile README.
 
 ## Decisions
 
 - GitHub Pages user site, built as a static React and Vite application.
-- Hash routes keep direct reloads reliable without server rewrites.
+- Library pages keep their hash routes. The Nexus DevTools demo and privacy policy have static HTML entries for Chrome Web Store links.
 - The visual shell follows the documentation sites for `morphing-scroll`,
   `nexus-state` and `styled-atom`, while project accent colors identify entries.
 - The main page scroll uses `morphing-scroll` with the same custom thumb as the
@@ -19,7 +19,7 @@ full documentation or maintaining a library list in the npm profile README.
 - Package metadata stays in `src/libraries.ts`; detail views share one template.
 - `nexus-dom` follows `nexus-state` in the catalog; each library detail heading
   uses its own accent color.
-- The catalog has no search or nested navigation while the list remains small.
+- The catalog has grouped navigation and no search while the list remains small.
 - Existing documentation sites link back here from their footers.
 - The three documentation shells remain local to their repositories until a
   shared UI package has enough behavior to justify release coupling.
