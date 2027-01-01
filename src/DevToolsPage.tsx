@@ -10,6 +10,7 @@ export const devTools = {
   logo: "/nexus-devtools/nexus.svg",
   accent: "light-dark(#195fdb, #8cbaff)",
   url: "/nexus-devtools/",
+  github: "https://github.com/voodoofugu/nexus-devtools",
 };
 export const isExtension = location.pathname.startsWith(devTools.url);
 const policy = document.getElementById("policy");
@@ -67,6 +68,9 @@ export function DevToolsPage() {
       <nav className="library-actions">
         <a href={archive} download>
           Download ZIP · {release.version}
+        </a>
+        <a href={devTools.github} target="_blank" rel="noreferrer">
+          GitHub
         </a>
         <a href="privacy.html">Privacy policy</a>
       </nav>

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
-const root = resolve(process.argv[2] || "../../extensions/nexus-devtools");
+const root = resolve(process.argv[2] || "../nexus-devtools");
 const read = (file) => readFile(resolve(root, file), "utf8");
 const { version } = JSON.parse(await read("package.json"));
 const zip = "nexus-devtools-" + version + ".zip";

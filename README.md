@@ -17,7 +17,7 @@ the HTML so it remains readable without JavaScript.
 After running the extension release checks, update the local snapshot here.
 
 ```sh
-npm run sync:devtools -- ../../extensions/nexus-devtools
+npm run sync:devtools -- ../nexus-devtools
 npm run check
 npm run preview
 ```
