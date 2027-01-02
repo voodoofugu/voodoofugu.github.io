@@ -25,7 +25,7 @@ export const libraries: readonly Library[] = [
     name: "morphing-scroll",
     category: "interaction engine",
     description:
-      "Custom scrolling and slider mechanics for interaction-heavy React interfaces.",
+      "Custom scrolling and slider mechanics for interaction-heavy interfaces.",
     details:
       "A low-level UI engine for custom scrollbars, object-aligned pages, nested gesture ownership and virtualized surfaces. It keeps wheel, drag, touch, keyboard and programmatic navigation on one movement model.",
     features: [
